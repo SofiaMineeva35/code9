@@ -1,0 +1,42 @@
+@view-transition {navigation:auto}
+@keyframes code9-away {
+  from {transform:scale(1)}
+  to {transform:scale(.95)}
+}
+@keyframes code9-reveal {
+  from {clip-path:inset(100% 0 0)}
+  to {clip-path:inset(0 0 0)}
+}
+::view-transition {background:#151515}
+::view-transition-group(root) {animation:none}
+::view-transition-old(root),::view-transition-new(root) {mix-blend-mode:normal}
+::view-transition-old(root),.preview-open body {
+  animation:code9-away 760ms cubic-bezier(.68,0,.32,1) both;
+}
+::view-transition-new(root),.slide-preview.reveal {
+  animation:code9-reveal 960ms cubic-bezier(.76,0,.24,1) 330ms both;
+}
+.slide-preview {position:fixed;inset:0;width:100%;height:100%;border:0;pointer-events:none;z-index:2147483647;clip-path:inset(100% 0 0)}
+.preview-open {background:#151515}
+.preview-open body {transform-origin:center calc(50vh + var(--page-offset,0px))}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root) {animation:none}
+  ::view-transition-old(root) {display:none}
+}
+
+.code-run {pointer-events:none}
+.code-cell {position:relative}
+.code-cell.code-active { -webkit-text-fill-color:transparent }
+.code-active>.code-mark {
+  position:absolute;inset:0;display:grid;place-items:center;
+  -webkit-text-fill-color:currentColor;letter-spacing:0;
+  font-family:'Apple Symbols','Segoe UI Symbol','DejaVu Sans',sans-serif;
+  font-size:.86em;line-height:1;
+}
+.code-active>.code-mark::before {content:attr(data-sign)}
+footer .telegram.code-icon {position:relative}
+footer .telegram.code-icon svg {opacity:0}
+footer .code-icon .code-run {position:absolute;inset:0;display:grid;place-items:center}
+@media(prefers-reduced-motion:no-preference){
+  footer.wrap .code-pending:not(:focus-within),footer.wrap .code-wait {opacity:0}
+}

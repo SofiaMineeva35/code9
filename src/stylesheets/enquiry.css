@@ -1,0 +1,60 @@
+.enquiry {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:24px;
+  position:relative;min-width:0;align-content:start;overflow-wrap:anywhere;
+  color:var(--ink);background:var(--paper);border-radius:8px;
+  --accent:#6043db;--error:#a12220;
+}
+.contact .enquiry,#request .enquiry {padding:32px;font:16px/1.4 var(--mono)}
+.enquiry small,.enquiry .field-error {font:14px/1.32 var(--sans)}
+.enquiry small {color:var(--ink)}
+.enquiry small a {text-decoration:underline;text-underline-offset:3px}
+.enquiry .entry {display:grid;gap:4px;min-width:0}
+.enquiry .entry :is(input,textarea) {
+  font:16px/1.1 var(--mono);color:var(--ink);background:none;
+  width:100%;border:0;border-bottom:var(--rule);border-radius:0;padding:18px 0;
+  transition:border-color .2s,box-shadow .2s;scroll-margin-block:40px;
+}
+.enquiry .entry textarea {resize:vertical;height:72px;min-height:54px}
+.enquiry ::placeholder {color:#a7a7a3;opacity:1}
+.enquiry .entry :is(input,textarea):not(:placeholder-shown) {border-color:#77726f}
+.enquiry .entry :is(input,textarea):hover {border-color:var(--ink)}
+.enquiry .entry :is(input,textarea):focus {outline:none;border-color:var(--accent);box-shadow:0 2px var(--accent)}
+.enquiry .entry :is(input,textarea)[aria-invalid=true] {border-color:var(--error)}
+.enquiry .field-error {color:var(--error)}
+.enquiry .attachments {display:grid;justify-items:start;gap:4px}
+.enquiry .attachments button {
+  font:inherit;min-height:22px;height:auto;width:auto;max-width:100%;
+  border:none;border-radius:0;text-transform:none;text-align:left;overflow-wrap:anywhere;
+}
+.enquiry .attachments button:hover {background:none;color:var(--accent)}
+.enquiry .field-error button {display:block;text-decoration:underline}
+.enquiry .actions {display:flex;flex-wrap:wrap;gap:12px}
+.enquiry .actions .pill {
+  font:12px/1.35 var(--sans);text-transform:uppercase;min-height:36px;width:auto;height:auto;
+  padding:8px 26px;border:1px solid var(--ink);color:var(--ink);text-decoration:none
+}
+.enquiry .actions .primary,.enquiry .actions button:hover {background:var(--ink);color:var(--paper)}
+.enquiry .actions .primary:hover:not(:disabled) {background:var(--accent);border-color:var(--accent)}
+.enquiry :is(a,button):focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+.enquiry button:disabled,.enquiry :read-only:is(input,textarea) {cursor:not-allowed;opacity:.68}
+.enquiry [aria-busy=true] {cursor:wait;opacity:1}
+.enquiry [aria-busy=true]::before {content:'';width:12px;height:12px;border:2px solid;border-right-color:transparent;border-radius:50%;margin-right:10px}
+.enquiry .sr-message {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.enquiry.receipt {justify-items:start;gap:20px;padding-block:clamp(28px,4vw,68px)}
+.enquiry.receipt img {width:clamp(88px,9vw,148px);filter:brightness(.16)}
+.contact .enquiry.receipt h2,#request .receipt h2 {margin:0;font:clamp(26px,2.65vw,44px)/1.1 var(--mono);text-transform:none;text-wrap:balance}
+.enquiry.receipt p {font:var(--copy)/1.45 var(--sans);max-width:42ch}
+.enquiry.receipt h2:focus {outline:none}
+@media(prefers-reduced-motion:no-preference){
+  .enquiry [aria-busy=true]::before {animation:enquiry-spin .8s linear infinite}
+  .enquiry.receipt>* {animation:enquiry-show .45s var(--ease) both}
+  .enquiry.receipt h2 {animation-delay:.06s}
+  .enquiry.receipt p {animation-delay:.12s}
+  @keyframes enquiry-spin {to {transform:rotate(360deg)}}
+  @keyframes enquiry-show {from {opacity:0;transform:translateY(8px)}}
+}
+
+@media(max-width:800px){
+  .contact .enquiry,#request .enquiry {padding:20px;gap:18px}
+  .enquiry .actions .pill,.enquiry .attachments button {min-height:44px}
+}

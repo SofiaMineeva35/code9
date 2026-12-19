@@ -8,8 +8,14 @@ const path = require('path')
 
 module.exports = {
   entry: {
+    home: './src/javascripts/home.jsx',
+    request: './src/javascripts/request.jsx',
+    technologies: './src/javascripts/technologies.jsx',
+    powerdot: './src/javascripts/powerdot.jsx',
+    mobile: './src/javascripts/mobile.jsx',
+    services: './src/javascripts/services.js',
+    cases: './src/javascripts/cases.js',
     index: './src/javascripts/index.js',
-    brief: './src/javascripts/brief.jsx',
     rpreact: './src/javascripts/rps-game.jsx',
   },
   output: {
@@ -38,7 +44,14 @@ module.exports = {
         loader: 'html-loader'
       },
       {
-        test: /\.(png|jpg|jpeg|gif|svg)$/i,
+        // A file:// document cannot reliably upload a sibling file to WebGL.
+        test: /tanker\.webp$/i,
+        resourceQuery: /texture/,
+        type: 'asset/inline'
+      },
+      {
+        test: /\.(ico|webp|png|jpg|jpeg|gif|svg)$/i,
+        resourceQuery: { not: [/texture/] },
         type: 'asset/resource',
         generator: {
           filename: 'images/[hash][ext][query]'

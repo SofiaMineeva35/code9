@@ -1,10 +1,20 @@
+# КОД9 — сайт студии
+
+[Главная](https://sofiamineeva35.github.io/code9/) · [Демонстрация заявки](https://sofiamineeva35.github.io/code9/request.html?demo=1) · [Бриф прошлого модуля](https://sofiamineeva35.github.io/code9/v5/)
+
+Семь страниц сайта собраны на Webpack. Для локального запуска нужны Node.js 22, `npm ci` и `npm start`. Команда `npm run build` собирает сайт в `docs`. GitHub Actions публикует его после обновления main.
+
+Для демонстрации формы используйте `request.html?demo=1`, для проверки повтора после ошибки — `request.html?demo=retry`. Реальная отправка требует подключения серверного обработчика. В `src/archive/v5` сохранена сборка предыдущего модуля из коммита 1f92fcb.
+
+## Архив документации прошлого модуля
+
 # КОД9 — краткий и интерактивный бриф
 
 Перенос готового компонента из Figma в React и обычный CSS. Сборка — Webpack. Макеты Figma не изменялись.
 
 [Исходные макеты](https://www.figma.com/design/o9CH5WfSTNJoasu6kJoOT6/КОД9?node-id=295-1264) · [Репозиторий](https://github.com/SofiaMineeva35/code9)
 
-[Открыть работающий бриф](https://sofiamineeva35.github.io/code9/) · [Документ сдачи](docs-project/DELIVERY.md).
+[Открыть работающий бриф](https://sofiamineeva35.github.io/code9/v5/) · [Документ сдачи](docs-project/DELIVERY.md).
 
 ## Запуск
 
